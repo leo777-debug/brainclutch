@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brainclutch"
+version = "0.10.1"
+description = "Local-first, evidence-backed personal memory infrastructure"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Brainclutch contributors" }]
+dependencies = []
+
+[project.scripts]
+brainclutch = "brainclutch.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["brainclutch*"]
+
+[tool.setuptools.package-data]
+brainclutch = ["migrations/*.sql", "web/*", "connector_manifests/*.yaml", "plugin_manifests/*.json"]

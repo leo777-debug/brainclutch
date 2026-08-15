@@ -1,0 +1,24 @@
+{
+  "manifest_version": "brainclutch-plugin-v1",
+  "id": "github-public-profile",
+  "name": "GitHub Public Profile",
+  "type": "osint",
+  "version": "1.0.0",
+  "adapter": "github-public-profile-v1",
+  "inputs": ["username"],
+  "network": {
+    "required": true,
+    "destinations": ["api.github.com"],
+    "purpose": "Send a GitHub username to GitHub's public REST API and retrieve the corresponding public profile metadata."
+  },
+  "permissions": {
+    "source_filesystem": false,
+    "brainclutch_database": false,
+    "filesystem_write": false,
+    "external_modify": false,
+    "network": true,
+    "secrets": []
+  },
+  "output": {"schema": "brainclutch-evidence-v1"},
+  "license": {"spdx": "AGPL-3.0-or-later"}
+}

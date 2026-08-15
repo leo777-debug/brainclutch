@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Clutch Index — Brainclutch</title>
+    <meta name="description" content="An evidence-linked snapshot of the user's current local world model." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link active" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Derived locally</div>
+      </header>
+      <main class="clutch-page">
+        <section class="clutch-hero">
+          <div><div class="eyebrow">Current world model</div><h1>The shape of your<br /><em>working world.</em></h1></div>
+          <div class="clutch-intro"><p>A compact view of projects, people, topics, interests, accounts, active intentions, and recent changes—derived from local evidence, never treated as authoritative truth.</p><div id="generation-state" class="generation-state">Loading the current generation…</div></div>
+        </section>
+
+        <form id="index-filters" class="index-filters">
+          <label>Self model<select name="scope"><option value="">All models</option><option value="private">Private self</option><option value="public">Public self</option><option value="algorithmic">Algorithmic self</option></select></label>
+          <label>Evidence status<select name="status"><option value="">All statuses</option><option value="observed">Observed</option><option value="inferred">Inferred</option><option value="user_confirmed">User confirmed</option></select></label>
+          <button type="submit">Apply view</button>
+        </form>
+
+        <section id="index-stats" class="index-stats" aria-live="polite"></section>
+        <section id="index-categories" class="index-categories" aria-live="polite"><div class="empty">Reading the local index…</div></section>
+
+        <section class="index-history-section">
+          <div class="section-heading"><div><span class="kicker">Memory evolution</span><h2>Generation history</h2></div><span class="freshness">Previous snapshots preserved</span></div>
+          <div id="index-history" class="index-history"></div>
+        </section>
+
+        <section class="principle"><span class="quote-mark">“</span><blockquote>The index is a map of evidence, not a verdict about you.</blockquote><p>Observed, inferred, and user-confirmed states remain visible. Every item opens back to the observations that support it.</p></section>
+      </main>
+      <footer><span>Brainclutch · Open source · Local first</span><span id="status">Reading the Clutch Index…</span></footer>
+    </div>
+
+    <aside id="index-evidence" class="evidence-panel" aria-hidden="true" aria-label="Clutch Index evidence">
+      <button id="index-evidence-close" class="evidence-close" type="button" aria-label="Close evidence">×</button>
+      <div id="index-evidence-content"></div>
+    </aside>
+    <script src="/clutch-index.js" defer></script>
+  </body>
+</html>

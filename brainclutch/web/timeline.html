@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Timeline — Brainclutch</title>
+    <meta name="description" content="Browse immutable local episodes chronologically." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link active" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Local system</div>
+      </header>
+
+      <main class="timeline-page">
+        <section class="workspace-heading timeline-heading">
+          <div><span class="eyebrow">Immutable episodes</span><h1>Your history,<br /><em>in sequence.</em></h1></div>
+          <p>Conversations, documents, and activity remain in their original sessions—grouped for navigation, never collapsed together.</p>
+        </section>
+
+        <form id="timeline-filters" class="timeline-filters">
+          <label class="timeline-query">Search<input name="q" type="search" placeholder="Find an episode…" /></label>
+          <label>Group by<select name="granularity"><option value="day">Day</option><option value="week">Week</option><option value="month" selected>Month</option><option value="year">Year</option></select></label>
+          <label>Connector<select id="timeline-connector" name="connector"><option value="">All connectors</option></select></label>
+          <label>Source<select id="timeline-source-type" name="source_type"><option value="">All sources</option></select></label>
+          <label>From<input name="from" type="date" /></label>
+          <label>To<input name="to" type="date" /></label>
+          <label>Project<input name="project" type="text" placeholder="Project name" /></label>
+          <label>Topic<input name="topic" type="text" placeholder="Topic" /></label>
+          <label>Entity<input name="entity" type="text" placeholder="Person, account…" /></label>
+          <button type="submit">Apply filters</button>
+        </form>
+
+        <section class="timeline-status"><div><span class="kicker">Chronology</span><h2 id="timeline-title">All episodes</h2></div><span id="timeline-count" class="freshness">Loading…</span></section>
+        <section id="timeline" class="timeline" aria-live="polite" aria-busy="true"></section>
+        <nav class="pagination" aria-label="Timeline pages"><button id="timeline-previous" type="button" disabled>Previous</button><span id="timeline-page-status"></span><button id="timeline-next" type="button" disabled>Next</button></nav>
+      </main>
+      <footer><span>Brainclutch · Immutable chronology</span><span>Sessions preserved · This device only</span></footer>
+    </div>
+    <script src="/timeline.js" defer></script>
+  </body>
+</html>

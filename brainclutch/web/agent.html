@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Research Agent — Brainclutch</title>
+    <meta name="description" content="Inspect bounded, cited, read-only local research runs." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link active" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Read only</div>
+      </header>
+      <main class="agent-page">
+        <section class="agent-hero">
+          <div class="eyebrow">Bounded local research</div>
+          <h1>Ask broadly.<br /><em>Answer from evidence.</em></h1>
+          <p>The agent plans, searches, inspects, follows relationships, compares evidence, and checks contradictions—then stops within eight retrieval steps.</p>
+        </section>
+
+        <section class="agent-boundary">
+          <div><span class="kicker">Run locally</span><h2>Questions start from your terminal</h2><p>The browser remains a read-only inspection surface. Agent runs can query Brainclutch memory but cannot edit sources, post, send, delete, or enable network access.</p></div>
+          <code>python -m brainclutch agent ask "What have I focused on recently?"</code>
+          <div id="agent-model-state" class="agent-model-state">Checking the local model configuration…</div>
+        </section>
+
+        <section class="agent-layout">
+          <aside class="agent-history-panel">
+            <div class="panel-heading"><div><span class="kicker">Run history</span><h2>Questions</h2></div></div>
+            <div id="agent-runs" class="agent-runs" aria-live="polite"><div class="empty">Reading local run history…</div></div>
+          </aside>
+          <section id="agent-detail" class="agent-detail" aria-live="polite">
+            <div class="agent-detail-empty"><span class="quote-mark">“</span><h2>No completed research run selected.</h2><p>Run a question locally, then inspect its plan, evidence, citations, uncertainty, and contradictions here.</p></div>
+          </section>
+        </section>
+
+        <section class="agent-tools-section">
+          <div class="section-heading"><div><span class="kicker">Capability boundary</span><h2>Read-only tools</h2></div><span class="freshness">No mutation tools exist</span></div>
+          <div class="agent-tools"><span>Search memory</span><span>Search sources</span><span>Inspect entities</span><span>Follow neighbors</span><span>Read timeline</span><span>Read evidence</span><span>Compare evidence</span><span>Find contradictions</span><span>Read Clutch Index</span><span>Search three selves</span></div>
+        </section>
+      </main>
+      <footer><span>Brainclutch · Open source · Local first</span><span id="status">Reading agent history…</span></footer>
+    </div>
+    <script src="/agent.js" defer></script>
+  </body>
+</html>

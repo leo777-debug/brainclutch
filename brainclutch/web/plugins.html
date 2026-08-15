@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Plugins — Brainclutch</title>
+    <meta name="description" content="Inspect permissioned Brainclutch research plugins and network activity." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link active" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Local system</div>
+      </header>
+
+      <main class="plugins-page">
+        <section class="page-intro plugins-intro">
+          <div><span class="kicker">Phase 10 · Reviewed adapters</span><h1>Public research,<br /><em>never silent.</em></h1></div>
+          <p>Two narrow GitHub adapters can retrieve public profile or repository metadata. Nothing is installed, enabled, or sent automatically.</p>
+        </section>
+
+        <section id="plugin-summary" class="stats" aria-live="polite"></section>
+
+        <section class="section-heading">
+          <div><span class="kicker">Built-in catalog</span><h2>Reviewed, but still off</h2></div>
+          <span class="freshness">Install from CLI only</span>
+        </section>
+        <section id="plugin-catalog" class="plugin-grid catalog-grid" aria-live="polite"></section>
+
+        <section class="section-heading">
+          <div><span class="kicker">Installed manifests</span><h2>Capability before execution</h2></div>
+          <span id="plugin-mode" class="freshness">Reading local policy…</span>
+        </section>
+        <section id="plugin-list" class="plugin-grid" aria-live="polite"></section>
+
+        <section class="plugin-columns">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="kicker">Network activity</span><h2>What left the device</h2></div></div>
+            <div id="network-activity" class="audit-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="kicker">Run history</span><h2>Immutable outcomes</h2></div></div>
+            <div id="plugin-runs" class="audit-list"></div>
+          </article>
+        </section>
+
+        <section class="agent-boundary plugin-boundary">
+          <div><span class="kicker">Isolation contract</span><h2>Manifest ≠ executable authority</h2></div>
+          <ul>
+            <li>No plugin receives source filesystem or Brainclutch database access.</li>
+            <li>No manifest can specify a command, module path, or repository to execute.</li>
+            <li>Network destinations, input categories, and secret names are declared before permission grant.</li>
+            <li>Phase 10 includes only reviewed GitHub public profile and repository metadata adapters.</li>
+            <li>Each run performs one read-only HTTPS GET, follows no redirects, and stores normalized evidence locally.</li>
+          </ul>
+        </section>
+      </main>
+      <footer><span>Brainclutch · Local plugin policy</span><span id="plugin-status">Reading local plugin state…</span></footer>
+    </div>
+    <script src="/plugins.js" defer></script>
+  </body>
+</html>

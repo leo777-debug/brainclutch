@@ -1,0 +1,24 @@
+{
+  "manifest_version": "brainclutch-plugin-v1",
+  "id": "github-public-repository",
+  "name": "GitHub Public Repository",
+  "type": "osint",
+  "version": "1.0.0",
+  "adapter": "github-public-repository-v1",
+  "inputs": ["owner", "repository"],
+  "network": {
+    "required": true,
+    "destinations": ["api.github.com"],
+    "purpose": "Send a public GitHub repository owner and name to GitHub's public REST API and retrieve public repository metadata."
+  },
+  "permissions": {
+    "source_filesystem": false,
+    "brainclutch_database": false,
+    "filesystem_write": false,
+    "external_modify": false,
+    "network": true,
+    "secrets": []
+  },
+  "output": {"schema": "brainclutch-evidence-v1"},
+  "license": {"spdx": "AGPL-3.0-or-later"}
+}

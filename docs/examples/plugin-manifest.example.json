@@ -1,0 +1,32 @@
+{
+  "manifest_version": "brainclutch-plugin-v1",
+  "id": "example-public-research",
+  "name": "Example Public Research",
+  "type": "osint",
+  "version": "1.0.0",
+  "adapter": "example-future-adapter",
+  "inputs": [
+    "username"
+  ],
+  "network": {
+    "required": true,
+    "destinations": [
+      "profiles.example"
+    ],
+    "purpose": "Authorized public username research"
+  },
+  "permissions": {
+    "source_filesystem": false,
+    "brainclutch_database": false,
+    "filesystem_write": false,
+    "external_modify": false,
+    "network": true,
+    "secrets": []
+  },
+  "output": {
+    "schema": "brainclutch-evidence-v1"
+  },
+  "license": {
+    "spdx": "MIT"
+  }
+}

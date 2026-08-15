@@ -1,0 +1,15 @@
+id: generic-ai-transcript
+name: Generic AI Transcript
+version: 1.0.0
+network:
+  required: false
+permissions:
+  filesystem_read: true
+  filesystem_write: false
+  network: false
+  external_modify: false
+outputs:
+  - conversation
+  - source_record
+  - observation
+  - episode

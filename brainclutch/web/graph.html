@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Graph — Brainclutch</title>
+    <meta name="description" content="Explore your local evidence-backed knowledge graph." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell graph-shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link active" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Local system</div>
+      </header>
+
+      <main class="graph-page">
+        <section class="workspace-heading">
+          <div><span class="eyebrow">Evidence graph</span><h1>See how your world<br /><em>connects.</em></h1></div>
+          <p>Every line is a claim. Select it to see why it exists and which local observations support it.</p>
+        </section>
+
+        <form id="graph-filters" class="graph-filters">
+          <label class="graph-query"><span class="sr-only">Search entities</span><input name="q" type="search" placeholder="Find an entity…" /></label>
+          <label>Type<select id="graph-entity-type" name="entity_type"><option value="">All entity types</option></select></label>
+          <label>Connector<select id="graph-connector" name="connector"><option value="">All connectors</option></select></label>
+          <label>From<input name="from" type="date" /></label>
+          <label>To<input name="to" type="date" /></label>
+          <label>Confidence<input name="confidence" type="range" min="0" max="1" step="0.05" value="0" /><output id="graph-confidence">Any</output></label>
+          <label class="toggle"><input name="hide_inferred" type="checkbox" /> Hide inferred links</label>
+          <label class="toggle"><input name="confirmed_only" type="checkbox" /> Confirmed links only</label>
+          <button type="submit">Apply</button>
+        </form>
+
+        <section class="graph-workspace">
+          <div class="canvas-wrap">
+            <canvas id="graph-canvas" tabindex="0" aria-label="Interactive entity graph. Drag to pan, scroll to zoom, and select nodes or edges for details."></canvas>
+            <div class="canvas-tools" aria-label="Graph controls">
+              <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="fit-graph" type="button">Fit</button>
+            </div>
+            <div id="graph-empty" class="graph-empty" hidden>No entities match these filters. Imported evidence remains available in Search.</div>
+            <div id="graph-loading" class="graph-loading">Building local graph…</div>
+          </div>
+          <aside class="graph-inspector">
+            <span class="kicker">Selection</span>
+            <h2 id="selection-title">Explore a node</h2>
+            <p id="selection-summary">Select a node to inspect it, or select an edge to open its supporting evidence.</p>
+            <div id="selection-meta" class="selection-meta"></div>
+            <div class="selection-actions">
+              <button id="expand-node" type="button" disabled>Expand neighbors</button>
+              <button id="collapse-graph" type="button">Collapse to overview</button>
+            </div>
+            <div id="graph-legend" class="graph-legend"></div>
+          </aside>
+        </section>
+        <div class="graph-footer"><span id="graph-count">0 nodes · 0 links</span><span>Drag to pan · Scroll to zoom · Double-click a node to expand</span></div>
+      </main>
+    </div>
+
+    <aside id="edge-panel" class="evidence-panel" aria-hidden="true" aria-labelledby="edge-title">
+      <button id="close-edge" class="evidence-close" type="button" aria-label="Close edge evidence panel">×</button>
+      <span class="kicker">Relationship evidence</span><h2 id="edge-title">Connection</h2><div id="edge-content"></div>
+    </aside>
+    <script src="/graph.js" defer></script>
+  </body>
+</html>

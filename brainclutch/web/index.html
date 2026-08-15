@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Brainclutch — Local memory</title>
+    <meta name="description" content="Your digital memory, locally reconstructed." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>brainclutch</span>
+        </a>
+        <nav aria-label="Primary"><a class="nav-link active" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Local system</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow">Phase 10 · Reviewed public research adapters</div>
+          <h1>Your digital memory,<br /><em>locally reconstructed.</em></h1>
+          <p>Private evidence, structured into a memory layer your AI tools can query — without a Brainclutch cloud.</p>
+          <div class="proofs">
+            <span>● Local SQLite</span><span>● Zero telemetry</span><span>● Read-only sources</span>
+          </div>
+        </section>
+
+        <section class="section-heading">
+          <div><span class="kicker">Memory core</span><h2>What Brainclutch knows</h2></div>
+          <span class="freshness">Live from this device</span>
+        </section>
+        <section id="stats" class="stats" aria-live="polite"></section>
+
+        <section class="grid">
+          <article class="panel privacy">
+            <div class="panel-heading">
+              <div><span class="kicker">Privacy posture</span><h2>Nothing leaves this machine</h2></div>
+              <span class="shield">✓</span>
+            </div>
+            <div id="privacy" class="privacy-list"></div>
+          </article>
+
+          <article class="panel recent">
+            <div class="panel-heading">
+              <div><span class="kicker">Evidence stream</span><h2>Recent memory</h2></div>
+            </div>
+            <div id="recent" class="recent-list"></div>
+          </article>
+        </section>
+
+        <section class="sources-section">
+          <div class="section-heading">
+            <div><span class="kicker">Local connectors</span><h2>Sources stay read-only</h2></div>
+            <span class="freshness">Network access · none</span>
+          </div>
+          <div id="connectors" class="connector-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="principle">
+          <span class="quote-mark">“</span>
+          <blockquote>Brainclutch reads your digital life, builds memory from it locally, and gives that memory back to you.</blockquote>
+          <p>It does not take control of your accounts, alter source data, or upload your private brain.</p>
+        </section>
+      </main>
+
+      <footer><span>Brainclutch · Open source · Local first</span><span id="status">Connecting to local core…</span></footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

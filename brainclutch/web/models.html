@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Local AI — Brainclutch</title>
+    <meta name="description" content="Inspect Brainclutch's loopback-only local model connection." />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label="Brainclutch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>brainclutch</span></a>
+        <nav aria-label="Primary"><a class="nav-link" href="/">Home</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/graph">Graph</a><a class="nav-link" href="/timeline">Timeline</a><a class="nav-link active" href="/models">AI</a><a class="nav-link" href="/index">Index</a><a class="nav-link" href="/agent">Agent</a><a class="nav-link" href="/plugins">Plugins</a></nav>
+        <div class="local-pill"><span></span> Loopback only</div>
+      </header>
+      <main class="models-page">
+        <section class="search-intro">
+          <div class="eyebrow">Local model boundary</div>
+          <h1>Inference stays<br /><em>on this device.</em></h1>
+          <p>Brainclutch talks only to an Ollama or LM Studio-compatible server on an HTTP loopback address. Evidence is isolated from instructions and every inference retains provenance.</p>
+        </section>
+        <section id="model-overview" class="model-overview" aria-live="polite"><div class="empty">Checking the local model server…</div></section>
+        <section class="grid ai-grid">
+          <article class="panel"><div class="panel-heading"><div><span class="kicker">Privacy boundary</span><h2>Hard local guarantees</h2></div><span class="shield">✓</span></div>
+            <div class="privacy-list"><div class="privacy-row"><span>Allowed transport</span><strong class="safe">HTTP loopback</strong></div><div class="privacy-row"><span>Cloud endpoints</span><strong class="safe">Rejected</strong></div><div class="privacy-row"><span>Redirects</span><strong class="safe">Rejected</strong></div><div class="privacy-row"><span>Prompt evidence</span><strong class="safe">Untrusted data</strong></div></div>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><span class="kicker">Derived memory</span><h2>Local artifacts</h2></div></div><div id="ai-counts" class="ai-counts"></div></article>
+        </section>
+        <section class="sources-section"><div class="section-heading"><div><span class="kicker">Audit log</span><h2>Recent model runs</h2></div><span class="freshness">External transmissions · 0</span></div><div id="model-runs" class="run-list"></div></section>
+        <section class="principle"><span class="quote-mark">“</span><blockquote>The model may suggest memory. Evidence decides whether Brainclutch keeps it.</blockquote><p>Extracted facts remain inferred, entity aliases are never silently merged, and behavioral signals require five observations across three sessions.</p></section>
+      </main>
+      <footer><span>Brainclutch · Open source · Local first</span><span id="status">Checking local model server…</span></footer>
+    </div>
+    <script src="/models.js" defer></script>
+  </body>
+</html>
