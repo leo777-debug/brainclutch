@@ -43,7 +43,8 @@ your history.
 
 ## What is included
 
-This repository currently implements **Phases 1–10: the local core, read-only
+This repository implements **roadmap Phases 1–10 plus the v0.11 offline
+personal-archive connectors: the local core, read-only
 connectors, universal search, evidence graph, immutable timeline, local AI, the
 Clutch Index, a bounded research agent, authenticated local MCP, the isolated
 plugin framework, and two reviewed GitHub public-data adapters**:
@@ -63,6 +64,12 @@ plugin framework, and two reviewed GitHub public-data adapters**:
 - ChatGPT `conversations.json` parsing with active-branch reconstruction
 - Generic JSON, Markdown, and TXT AI transcript parsing, including
   Claude-shaped exports
+- Copied Chromium and Firefox history snapshots with credential, fragment, and
+  non-web URL filtering
+- EML and MBOX email archive parsing with thread preservation and attachment
+  content excluded
+- X/Twitter JavaScript/JSON, Instagram-style JSON, LinkedIn Shares CSV, and
+  generic post export parsing
 - Content-addressed local evidence snapshots and idempotent versioned imports
 - Unified FTS5 search across Observations, Episodes, Entities, Signals, and Notes
 - BM25 ranking with title, entity, project, and body weighting
@@ -115,9 +122,11 @@ plugin framework, and two reviewed GitHub public-data adapters**:
 - Disabled-by-default GitHub public profile and repository metadata adapters
   with one exact destination, no credentials, and no remote mutation methods
 
-The current build does not yet include browser/email/social connectors or broad
-OSINT suites such as Sherlock, Maigret, SpiderFoot, or VoidAccess. The UI calls
-this out rather than simulating those features.
+These connectors consume files already owned by the user. The build does not
+log into browsers, mailboxes, or social accounts and does not include live
+Gmail/Outlook/social APIs or broad OSINT suites such as Sherlock, Maigret,
+SpiderFoot, or VoidAccess. Network account integrations require a separate
+OAuth and permission design; they are not simulated by the local connectors.
 
 ## Install and start
 
@@ -167,6 +176,55 @@ python -m brainclutch import "C:\Users\you\Downloads\chatgpt-export\conversation
 # A generic JSON, Markdown, or text AI transcript, including Claude-shaped data
 python -m brainclutch import "C:\Users\you\Documents\transcript.json" --connector transcript
 ```
+
+### Import browser history safely
+
+Close the browser, copy its history database to a separate working folder, and
+import the copy—not the live profile. Chromium-family browsers use a database
+named `History`; Firefox uses `places.sqlite`.
+
+```powershell
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\History" --connector browser
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\places.sqlite" --connector browser
+```
+
+Brainclutch reads at most 10,000 recent visits per database. It accepts only
+HTTP/HTTPS history, strips URL credentials and fragments, excludes local
+`file://` paths and browser-internal URLs, and groups visits by day. A copied
+snapshot is required because a running browser can change or WAL-buffer its
+database during a read.
+
+### Import an email archive
+
+Export mail as individual `.eml` files or an `.mbox` archive, then import the
+file or containing directory:
+
+```powershell
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\mail.mbox" --connector email
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\eml" --connector email
+```
+
+Each message remains a separate immutable record. Brainclutch retains ordinary
+headers and the plain-text or sanitized HTML body, groups replies into local
+threads, and records whether attachments exist. Attachment bytes and script or
+style content are not extracted or indexed. No mail server is contacted.
+
+### Import social-data exports
+
+Download your platform archive, extract it locally, and point the connector at
+the relevant post file or folder. Supported shapes include X/Twitter
+`tweets.js` or JSON, Instagram-style `posts*.json`, LinkedIn `Shares.csv`, and
+generic JSON/CSV post lists with recognizable text fields.
+
+```powershell
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\twitter\tweets.js" --connector social
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\instagram" --connector social
+python -m brainclutch import "C:\Users\you\Brainclutch Imports\linkedin\Shares.csv" --connector social
+```
+
+Social exports default to Private Self even when a post was once public.
+Brainclutch does not infer current visibility, contact a platform, import media
+files, merge account identities, or execute JavaScript wrappers.
 
 Every import is offline and read-only toward the supplied source. Brainclutch
 writes normalized, content-addressed evidence only inside its own data
@@ -533,7 +591,8 @@ See [ADR 0001](docs/architecture/0001-local-core.md),
 [ADR 0008](docs/architecture/0008-authenticated-local-mcp.md),
 [ADR 0009](docs/architecture/0009-deny-by-default-plugin-framework.md),
 [ADR 0010](docs/architecture/0010-reviewed-github-public-adapters.md),
-[ADR 0011](docs/architecture/0011-append-only-signal-evolution.md), and the
+[ADR 0011](docs/architecture/0011-append-only-signal-evolution.md),
+[ADR 0012](docs/architecture/0012-offline-personal-archive-connectors.md), and the
 [threat model](docs/THREAT_MODEL.md) for the architectural and privacy decisions.
 
 ## License

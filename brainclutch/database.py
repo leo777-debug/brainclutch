@@ -390,8 +390,8 @@ class BrainclutchDatabase:
 
             source_id = _id("src")
             now = utc_now()
-            connection.execute(
-                "INSERT INTO source_records "
+            inserted = connection.execute(
+                "INSERT OR IGNORE INTO source_records "
                 "(id, connector_id, source_type, source_uri, external_id, original_timestamp, collected_at, content_hash, raw_metadata, local_evidence_path, owner_scope, permission_scope, network_origin) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'read_only', ?)",
                 (
@@ -409,6 +409,14 @@ class BrainclutchDatabase:
                     int(record.network_origin),
                 ),
             )
+            if inserted.rowcount == 0:
+                existing = connection.execute(
+                    "SELECT id FROM source_records WHERE connector_id = ? AND source_uri = ? AND content_hash = ?",
+                    (record.connector_id, record.source_uri, record.content_hash),
+                ).fetchone()
+                if existing:
+                    return existing["id"], False, 0
+                raise RuntimeError("source record insert was ignored without an existing identity")
             observation_ids: list[str] = []
             for imported in record.observations:
                 observation_id = _id("obs")

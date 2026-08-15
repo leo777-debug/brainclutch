@@ -2,19 +2,27 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
 from .connectors import BrainclutchConnector
 from .database import BrainclutchDatabase
 from .local_connectors import (
+    BrowserHistoryConnector,
     ChatGPTExportConnector,
+    EmailArchiveConnector,
     GenericAITranscriptConnector,
     LocalFileConnector,
     ObsidianConnector,
+    SocialExportConnector,
 )
 from .local_connectors.common import content_hash, read_source_bytes
+from .local_connectors.social import looks_like_social_payload
 from .paths import BrainclutchPaths
+
+
+_EVIDENCE_WRITE_LOCK = threading.Lock()
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +42,9 @@ def detect_connector(path: Path, requested: str = "auto") -> BrainclutchConnecto
         "obsidian": ObsidianConnector,
         "chatgpt": ChatGPTExportConnector,
         "transcript": GenericAITranscriptConnector,
+        "browser": BrowserHistoryConnector,
+        "email": EmailArchiveConnector,
+        "social": SocialExportConnector,
     }
     if requested != "auto":
         try:
@@ -47,7 +58,26 @@ def detect_connector(path: Path, requested: str = "auto") -> BrainclutchConnecto
             return ObsidianConnector(source)
         if (resolved / "conversations.json").is_file():
             return ChatGPTExportConnector(source)
+        regular_files = (
+            candidate for candidate in resolved.rglob("*")
+            if candidate.is_file() and not candidate.is_symlink()
+        )
+        for candidate in regular_files:
+            name = candidate.name.lower()
+            if name in {"history", "places.sqlite"}:
+                return BrowserHistoryConnector(source)
+            if candidate.suffix.lower() in {".eml", ".mbox"}:
+                return EmailArchiveConnector(source)
+            if candidate.suffix.lower() in {".json", ".js", ".csv"} and any(
+                marker in candidate.stem.lower()
+                for marker in ("tweet", "post", "status", "share")
+            ):
+                return SocialExportConnector(source)
         return LocalFileConnector(source)
+    if resolved.name.lower() in {"history", "places.sqlite"}:
+        return BrowserHistoryConnector(source)
+    if resolved.suffix.lower() in {".eml", ".mbox"}:
+        return EmailArchiveConnector(source)
     if resolved.suffix.lower() in {".md", ".markdown", ".txt"}:
         return LocalFileConnector(source)
     if resolved.name.lower() == "conversations.json":
@@ -78,6 +108,12 @@ def detect_connector(path: Path, requested: str = "auto") -> BrainclutchConnecto
             candidates = [item for item in payload if isinstance(item, dict)]
         if any(isinstance(item.get("messages") or item.get("chat_messages"), list) for item in candidates):
             return GenericAITranscriptConnector(source)
+        if looks_like_social_payload(payload, resolved):
+            return SocialExportConnector(source)
+    if resolved.suffix.lower() in {".js", ".csv"} and any(
+        marker in resolved.stem.lower() for marker in ("tweet", "post", "status", "share")
+    ):
+        return SocialExportConnector(source)
     return LocalFileConnector(source)
 
 
@@ -95,12 +131,13 @@ class IngestionService:
         directory = (self.paths.evidence / connector_id).resolve()
         directory.mkdir(parents=True, exist_ok=True)
         destination = directory / f"{digest}{suffix}"
-        try:
-            with destination.open("xb") as evidence_file:
-                evidence_file.write(payload)
-        except FileExistsError:
-            if content_hash(destination.read_bytes()) != digest:
-                raise RuntimeError("existing evidence snapshot failed its integrity check")
+        with _EVIDENCE_WRITE_LOCK:
+            try:
+                with destination.open("xb") as evidence_file:
+                    evidence_file.write(payload)
+            except FileExistsError:
+                if content_hash(destination.read_bytes()) != digest:
+                    raise RuntimeError("existing evidence snapshot failed its integrity check")
         return destination
 
     async def ingest(self, connector: BrainclutchConnector) -> ImportSummary:

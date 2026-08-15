@@ -1,0 +1,14 @@
+id: email-archive
+name: Email Archive
+version: 1.0.0
+network:
+  required: false
+permissions:
+  filesystem_read: true
+  filesystem_write: false
+  network: false
+  external_modify: false
+outputs:
+  - source_record
+  - observation
+  - episode

@@ -31,7 +31,18 @@ The acceptance fixture hashes every source file before ingestion and compares
 the complete relative-path-to-SHA-256 map afterward. Any rename, addition,
 deletion, or byte change fails the test and therefore fails CI. Focused
 connector tests repeat the same invariant for local files, Obsidian, ChatGPT,
-Claude-shaped transcripts, and Markdown transcripts.
+Claude-shaped transcripts, Markdown transcripts, browser history snapshots,
+email archives, and social exports.
+
+## Offline archive connector stress gate
+
+`tests/test_local_history_email_social.py` exercises Chromium and Firefox
+schemas, EML and multi-message MBOX archives, and X/Instagram/LinkedIn-shaped
+exports. It rejects unsupported SQLite, deeply nested JSON, oversized post
+text, and 50 randomized malformed exports; verifies URL credential/fragment and
+email attachment/script exclusion; runs all new connectors with outbound
+sockets guarded; hashes every source; and races four identical imports to prove
+idempotent evidence creation.
 
 ## Network audit gate
 
@@ -52,10 +63,10 @@ values, or returned evidence content.
 
 | Requirement | Primary automated coverage |
 | --- | --- |
-| Source files and directory hashes unchanged | `test_acceptance_offline.py`, `test_phase2_connectors.py` |
+| Source files and directory hashes unchanged | `test_acceptance_offline.py`, `test_phase2_connectors.py`, `test_local_history_email_social.py` |
 | Connector read-only enforcement and no write methods | `test_connector_contract.py` |
 | Localhost-only APIs | `test_core.py`, `test_phase8_mcp.py` |
-| Offline Mode has zero outbound requests | `test_acceptance_offline.py` |
+| Offline Mode has zero outbound requests | `test_acceptance_offline.py`, `test_local_history_email_social.py` |
 | Network plugins require explicit permission | `test_phase9_plugins.py`, `test_phase10_adapters.py` |
 | Session boundaries | `test_phase2_connectors.py`, `test_phase4_graph_timeline.py` |
 | Provenance integrity | `test_core.py`, Phases 3–10 focused suites |

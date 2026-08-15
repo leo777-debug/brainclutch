@@ -5,7 +5,8 @@ Status: accepted — 2026-08-13
 ## Context
 
 Phase 2 adds local files, Obsidian notes, ChatGPT exports, and other AI
-transcripts. Connectors must not mutate sources, access the network, collapse
+transcripts. Version 0.11 extends the same boundary to copied browser history,
+email archives, and social-data exports. Connectors must not mutate sources, access the network, collapse
 separate conversation sessions, or create unsupported inferred entities.
 
 ## Decision
@@ -29,6 +30,14 @@ separate conversation sessions, or create unsupported inferred entities.
 - Generic JSON, Markdown, and TXT transcript formats are normalized without
   assuming provider-specific meaning. Claude-shaped exports are supported by
   this generic adapter.
+- Chromium `History` and Firefox `places.sqlite` must be closed, copied
+  snapshots. Only bounded HTTP/HTTPS visits are normalized; credentials,
+  fragments, non-web schemes, and browser-internal URLs are excluded.
+- EML and MBOX messages retain headers, bounded body text, timestamps, and
+  local thread IDs. Attachment content, HTML scripts, and styles are excluded.
+- X/Twitter, Instagram-style, LinkedIn Shares, and generic social post exports
+  are parsed as private observed evidence. JavaScript wrappers are treated only
+  as data containers and are never executed.
 - Connector content is recorded as untrusted observed evidence. Automated topic,
   project, and identity inference remains outside this parsing phase.
 

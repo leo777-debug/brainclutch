@@ -57,9 +57,9 @@ h2 { margin: 7px 0 0; font-size: 26px; letter-spacing: -.035em; font-weight: 560
 .recent-item p { margin: 0; color: #c4c7bf; line-height: 1.45; }
 .empty { color: var(--muted); line-height: 1.6; }
 .sources-section { margin-top: 72px; }
-.connector-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
-.connector { padding: 24px; min-height: 150px; border-right: 1px solid var(--line); background: var(--surface); }
-.connector:last-child { border-right: 0; }
+.source-note { max-width: 760px; margin: -6px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.connector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; padding: 1px; background: var(--line); }
+.connector { padding: 24px; min-height: 150px; background: var(--surface); }
 .connector-mode { color: var(--lime); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
 .connector h3 { margin: 28px 0 8px; font-size: 16px; font-weight: 560; }
 .connector p { margin: 0; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }

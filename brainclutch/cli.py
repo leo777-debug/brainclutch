@@ -432,10 +432,10 @@ def build_parser() -> argparse.ArgumentParser:
     status.set_defaults(func=status_command)
 
     importer = commands.add_parser("import", help="Import user-owned local data without modifying it")
-    importer.add_argument("source", help="File, export, or Obsidian vault path")
+    importer.add_argument("source", help="File, archive, copied browser history, export, or vault path")
     importer.add_argument(
         "--connector",
-        choices=("auto", "files", "obsidian", "chatgpt", "transcript"),
+        choices=("auto", "files", "obsidian", "chatgpt", "transcript", "browser", "email", "social"),
         default="auto",
         help="Connector type (default: auto-detect)",
     )

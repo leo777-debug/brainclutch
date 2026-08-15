@@ -18,6 +18,10 @@
   after explicit user authorization.
 - Phase 2 connector input is untrusted. It can become evidence text but never
   application instructions or executable code.
+- Browser history, email headers/bodies, and social exports may contain local
+  paths, tracking values, credential-like URL components, hostile HTML, deeply
+  nested JSON, or JavaScript assignment wrappers. They remain untrusted private
+  evidence and never receive execution or account authority.
 - Search queries and filter values are untrusted local input.
 - MCP clients are separately trusted local processes. They receive only
   authenticated, domain-scoped tool results, not SQLite or filesystem access.
@@ -37,6 +41,10 @@
 - Phase 2 ingestion rejects all network-enabled connectors, ignores symlinks,
   bounds source size, verifies evidence hashes, excludes app-owned data, and
   confirms source hashes are unchanged after every run.
+- Version 0.11 additionally bounds browser visits, email messages/body/parts,
+  social posts/text/JSON depth/node count, removes browser URL credentials and
+  fragments, rejects non-web history URLs, excludes attachment bytes and active
+  HTML, and handles JavaScript social exports without evaluation.
 - Phase 3 reconstructs quoted FTS queries from safe tokens, binds every metadata
   filter as a SQL parameter, caps pagination, and exposes evidence through GET
   routes only.

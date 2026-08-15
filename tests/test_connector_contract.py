@@ -27,7 +27,7 @@ class ConnectorContractTests(unittest.TestCase):
     def test_shipped_manifests_declare_offline_read_only_permissions(self) -> None:
         manifest_root = files("brainclutch.connector_manifests")
         manifests = [item.read_text(encoding="utf-8") for item in manifest_root.iterdir() if item.suffix == ".yaml"]
-        self.assertGreaterEqual(len(manifests), 4)
+        self.assertGreaterEqual(len(manifests), 7)
         for manifest in manifests:
             self.assertIn("required: false", manifest)
             self.assertIn("filesystem_write: false", manifest)
